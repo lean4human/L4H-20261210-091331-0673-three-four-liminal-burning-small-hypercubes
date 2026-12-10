@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091331-0673-three-four-liminal-burning-small-hypercubes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Q_n$ be the graph on the subsets of $\\{1,\\ldots,n\\}$, with two vertices adjacent when their symmetric difference has size one. Write $b_k(Q_n)$ for the least number of rounds within which the Arsonist can guarantee that every vertex burns, against every legal play by the Saboteur, under the persistent eligibility rules below.\n\nDetermine $b_k(Q_n)$ for each $n\\in\\{4,5,6\\}$ and $k\\in\\{3,4\\}$. Prove that\n$$\nb_k(Q_4)=4,\\qquad b_k(Q_5)=5,\\qquad b_k(Q_6)=5\n\\quad\\text{for every }k\\in\\{3,4\\}.\n$$",
+          "title": "Three- and four-liminal burning of the 4-, 5-, and 6-cubes",
+          "value": "At capacities three and four, the least winning horizon equals the dimension on both the 4-cube and the 5-cube. On the 6-cube the Arsonist can guarantee completion in one round fewer than the dimension."
+        },
+        "zh": {
+          "statement": "令 $Q_n$ 表示顶点集为 $\\{1,\\ldots,n\\}$ 的所有子集的图。两个顶点的对称差恰含一个元素时相邻。采用下述持续点火资格规则，记 $b_k(Q_n)$ 为点火者面对阻挠者的一切合法行动时，能够保证烧遍所有顶点的最少轮数。\n\n求每个 $n\\in\\{4,5,6\\}$ 与 $k\\in\\{3,4\\}$ 对应的 $b_k(Q_n)$。证明\n$$\nb_k(Q_4)=4,\\qquad b_k(Q_5)=5,\\qquad b_k(Q_6)=5\n\\quad\\text{对每个 }k\\in\\{3,4\\}\\text{ 成立}.\n$$",
+          "title": "四维、五维和六维超立方体的 3 阈限与 4 阈限燃烧",
+          "value": "容量为 3 或 4 时，四维与五维超立方体的最少获胜轮数等于维度。在六维超立方体上，点火者能保证用比维度少一轮的时间烧遍全图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Bonato",
+          "Trent G. Marbach",
+          "John Marcoux",
+          "Teddy Mishura"
+        ],
+        "locator": "§6, Future directions, p. 26, first paragraph, on determining the liminal burning numbers of hypercubes and tightening their bounds. This question specializes to capacities 3 and 4 in dimensions 4 through 6 with persistent eligibility.",
+        "path": "README.md",
+        "prior_credit": "Bonato, Marbach, Marcoux, and Mishura pose the general hypercube problem in §6. Theorem 6 and Corollary 7 in §2 give the exact values for these capacities at dimensions at least 11. TrureTuring formulates the six small-cube cases with persistent eligibility and proves all of them in D5.S3.Combinatorics.Graph.Hypercube.LiminalBurning.burning_numbers at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "50826aedda28bbb09c031d800456066e612ef5d0",
+        "sha256": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52"
+      },
+      "state": "preparing",
+      "target_digest": "cf5a0fefcf2f8df3ddef686f94bf45a4d9946878f4acaf2029782defefeb7845"
+    }
+  }
 }
