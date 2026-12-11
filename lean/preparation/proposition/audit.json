@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset and full subset are both vertices. Flipping a coordinate never produces a self-loop.",
+      "clause": "cube-vertices-and-adjacency",
+      "conclusion": "The representation realizes the whole cube graph, and the one-coordinate image in liminalCubeSpread supplies all of its neighbors.",
+      "definitions": "Relabel Fin n by 1 through n. Flipping a singleton implements exactly the pairs with symmetric difference of size one.",
+      "dependencies": "Target.lean defines the vertices using Mathlib finite sets and implements adjacency through singleton symmetric difference.",
+      "hypotheses": "The vertex model uses the same dimension throughout the game. The universal target later restricts it to four, five and six.",
+      "nonvacuity": "Fin n has n elements, so its finite subsets form a graph with 2^n vertices in every admitted dimension.",
+      "quantifiers": "For each admissible dimension, this represents every subset of the n-element coordinate set as a vertex.",
+      "scope_and_credit": "The graph definition is the authors' definition in arXiv v1 on p. 4. The archive chooses which dimensions to study.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero the burned set must already be univ. The initial burned set is empty on the nonempty cube.",
+      "clause": "initial-state",
+      "conclusion": "Both fields of the record are empty when the recursive winning predicate starts measuring horizons.",
+      "definitions": "The two fields list burned and revealed vertices separately. Empty finite sets make both flags false everywhere.",
+      "dependencies": "This uses LiminalCubeState and the standard empty finite set. The recursive game accesses the fields directly.",
+      "hypotheses": "The time is measured from this fixed state and the definition takes the same dimension as the target.",
+      "nonvacuity": "The first spread from the empty set adds nothing, so all 2^n vertices are available for a first-round menu.",
+      "quantifiers": "Every vertex starts with both state flags false for each admitted dimension and capacity.",
+      "scope_and_credit": "The common initial condition is stated in the paper's section 1 rule paragraph on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Spread from the empty set is empty, and spread from the whole cube is the whole cube. Newly reached vertices spread only next round.",
+      "clause": "spread-and-terminal-round",
+      "conclusion": "If spread is the whole universe, the successor branch succeeds in that round, with no reveal or ignition required.",
+      "definitions": "Spread is the union of old burns and their one-edge neighbors. Taking the image of each old vertex ensures a single propagation step.",
+      "dependencies": "Target.lean lines 15 through 17 define spread. Lines 35 through 40 determine where that operation occurs in a round.",
+      "hypotheses": "The terminal check uses the state after spread and precedes the universal legal-menu branch.",
+      "nonvacuity": "The terminal branch is reachable since the diameter is n and fire persists once the first source has been lit.",
+      "quantifiers": "For every successor horizon and state, spreading uses every previously burned vertex and every one of its coordinates.",
+      "scope_and_credit": "Propagation is described in section 1 on p. 2. Theorem 6 uses distance spread at the start of a round on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty menu is legal when no fresh vertex remains. If fire has already covered the graph, the first branch ends play.",
+      "clause": "legal-reveal",
+      "conclusion": "With fewer than k fresh vertices, a subset of the same size as the fresh set is exactly the whole fresh set.",
+      "definitions": "Fresh excludes the union of the post-spread burned set and all previous reveals. The menu is a subset of that complement.",
+      "dependencies": "The definitions liminalCubeFresh and liminalCubeLegalMenu use Mathlib's finite-set complement relative to univ, subset relation and cardinality.",
+      "hypotheses": "When at least k fresh vertices remain, the menu must have cardinality k. The cardinality equals the fresh count when it is smaller.",
+      "nonvacuity": "A finite set always has a subset of size min k its cardinality. This ensures that the universal menu condition has legal inputs.",
+      "quantifiers": "For every state reached after a nonterminal spread, the Arsonist must handle every legal menu.",
+      "scope_and_credit": "The author rule paragraph on p. 2 specifies the Saboteur's capacity and exhaustion rule. The archive fixes k to three or four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A revealed vertex that burns by propagation loses eligibility before a source is picked. An empty new menu can leave old candidates.",
+      "clause": "persistent-eligibility",
+      "conclusion": "Exactly one source is added. An older reveal remains eligible across rounds whenever it is still unburned after spread.",
+      "definitions": "Eligible is the union of old and current reveals minus post-spread burns. Ignition inserts the chosen vertex and retains the enlarged reveal set.",
+      "dependencies": "The choice and update appear together in Target.lean lines 26 through 40. They depend only on state, spread and menu.",
+      "hypotheses": "The chosen vertex belongs to liminalCubeEligible and the history is updated after this round's legal reveal.",
+      "nonvacuity": "If fresh is nonempty, positive capacity ensures a nonempty legal menu. With fresh empty and spread incomplete, some unburned vertex is already revealed.",
+      "quantifiers": "For each legal menu, the Arsonist may choose a response from the updated revealed set. The choice can depend on that menu.",
+      "scope_and_credit": "The p. 2 wording refers to the current menu. Theorem 10 on p. 8 uses an earlier reveal, and the TrureTuring archive explicitly adopts persistent eligibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Burning can finish after a spread without an ignition, and completion by the last ignition is counted by the next zero-horizon check.",
+      "clause": "least-winning-horizon",
+      "conclusion": "A nonempty set of winning natural horizons has a least element. Equality with that value asserts both attainment and the exclusion of earlier horizons.",
+      "definitions": "The recursive predicate checks the burned universe at zero and permits completion through spread or through a legal move at a successor.",
+      "dependencies": "The horizon uses the recursive game and the natural-number infimum from Mathlib. Its definition imports no team result.",
+      "hypotheses": "The infimum ranges over natural-number horizons won from the designated empty initial state with the given capacity.",
+      "nonvacuity": "Any first-round source reaches all vertices in at most n further spreads. Legal ignitions exist while spread is incomplete for these positive capacities.",
+      "quantifiers": "For every legal Saboteur menu there exists a legal Arsonist response with a winning continuation at the remaining horizon.",
+      "scope_and_credit": "The minimization and maximization roles are those stated on p. 2. The finite horizon is measured in the explicitly stated persistent variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint dimensions and both capacities are included. Values of n below four or above six fall outside the hypotheses.",
+      "clause": "dimension-and-capacity",
+      "conclusion": "The quantifiers require a separate correct burning time for every point of the Cartesian product of the two parameter sets.",
+      "definitions": "The closed natural interval from four through six is precisely the three listed dimensions. The disjunction is precisely the two listed capacities.",
+      "dependencies": "These parameter constraints follow directly from natural order and equality. The frozen target has no further parameter assumptions.",
+      "hypotheses": "The lower and upper integer bounds are both inclusive. The same eligibility convention applies to all six combinations.",
+      "nonvacuity": "For each of 4, 5 and 6, both k = 3 and k = 4 satisfy the hypotheses, giving six concrete starting games.",
+      "quantifiers": "The statement quantifies universally over both natural parameters, with one independent hypothesis on each end of the dimension interval and a capacity disjunction.",
+      "scope_and_credit": "The exact finite scope is recorded in the TrureTuring archive. The paper's section 6 asks the broader question about hypercubes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the arguments of min agree. At n = 6 the second argument gives five, and at n = 4 the first gives four.",
+      "clause": "exact-values-and-proof-direction",
+      "conclusion": "The three equalities assert exact values, requiring both a winning strategy at the stated horizon and exclusion of any smaller horizon.",
+      "definitions": "The burning number is the least winning horizon in this variant. Substitution of the three dimension values into min n 5 produces 4, 5 and 5.",
+      "dependencies": "Target.lean states the equality independently. The proof candidate transports the horizon set and invokes the pinned burning_numbers declaration in the positive direction.",
+      "hypotheses": "Each of the three dimensions is tested at each of the two capacities. The definitions keep persistent eligibility in force for every case.",
+      "nonvacuity": "Each claimed horizon is positive and the winning horizon set is nonempty by eventual propagation from a first-round source.",
+      "quantifiers": "The displayed capacity quantifier applies to all three equalities, and the Lean target universally quantifies over each admissible pair.",
+      "scope_and_credit": "The paper asks for exact hypercube values and tighter bounds on p. 26. TrureTuring supplies these six exact values. Theorem 6 and Corollary 7 address n at least 11.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ad9cfa076d95a5199d54f12c569a5d7cbce0dadd5352e3ee3d01d9dcff2f76c",
+  "repository": "lean4human/L4H-20261210-091331-0673-three-four-liminal-burning-small-hypercubes",
+  "reviewer_operation": "site-review-d2eBJyvqzZGGhiTH068A9TCGxq_o-LAvNOQcLk7OhjM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the entire TrureTuring archive specialization of the p. 26 hypercube question. The eight audited excerpts cover the vertex model, initial state, propagation and completion, legal reveals, persistent ignition, least winning horizon, all six natural parameter pairs and their exact values. The paper supplies the general research question and the ingredients of the game. The archive supplies the finite scope and persistent convention, which are implemented explicitly in the frozen target.",
+  "source_digest": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52",
+  "target_id": "proposition"
+}

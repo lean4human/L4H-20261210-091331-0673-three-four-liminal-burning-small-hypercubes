@@ -24,6 +24,30 @@
           "value": "容量为 3 或 4 时，四维与五维超立方体的最少获胜轮数等于维度。在六维超立方体上，点火者能保证用比维度少一轮的时间烧遍全图。"
         }
       },
+      "review": {
+        "boundary_cases": "The model handles zero remaining rounds, completion by propagation, fewer than k fresh vertices including none, and an old reveal that burns before ignition. Both dimension endpoints and both capacities are included.",
+        "correspondence": {
+          "conclusion": "For both capacities the exact horizons are four, five and five in dimensions four, five and six respectively. These are the values of min n 5 under the frozen inequalities.",
+          "correspondence": "The finite sets model coordinates, burned vertices and revealed vertices. The round recursion models universal legal menus followed by an existential eligible response. The natural-number infimum measures the minimum winning horizon.",
+          "definitions": "Page 4 defines the graph on the subsets of an n-element set with singleton symmetric-difference adjacency. Page 2 gives the two players, initial state and optimal timing. Theorem 10 on p. 8 uses a first-round reveal in the second round, consistent with the archive's explicit lasting availability rule.",
+          "hypotheses": "The frozen statement takes natural dimension n from four through six and natural capacity k equal to three or four. The game starts with empty burned and revealed sets, spreads before a reveal, and permits ignition from all still unburned reveals.",
+          "reviewer": "site-review-d2eBJyvqzZGGhiTH068A9TCGxq_o-LAvNOQcLk7OhjM",
+          "scope": "This is the TrureTuring small-cube specialization of the authors' general hypercube question. The paper's results for capacities three and four at n at least 11 and the fixed-capacity asymptotic conjecture have separate ranges.",
+          "source_statement": "The arXiv v1 section 6 opening paragraph on p. 26 asks for hypercube burning numbers and tighter bounds. The archived problem specifies the finite persistent-eligibility specialization that the frozen manuscript states."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its own game and winning predicate. The separate proof candidate relates those predicates to the pinned TrureTuring model and cites burning_numbers for the exact values.",
+        "domains": "The dimension, capacity and horizon are natural numbers. Vertices are finite subsets of Fin n, and game states are pairs of finite sets of vertices. The feasible domain is the Cartesian product of dimensions 4, 5 and 6 with capacities 3 and 4.",
+        "evidence": {
+          "audit_sha256": "81791fde7344eb3e33f7861f097c0ca73fb58f904b8fd9ad4fa8ca4f795642ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ad9cfa076d95a5199d54f12c569a5d7cbce0dadd5352e3ee3d01d9dcff2f76c"
+        },
+        "nonvacuity": "A legal menu exists at each finite state by choosing a subset of the required size. With positive k, an incomplete spread leaves an eligible vertex, from a nonempty fresh menu or a prior reveal. Starting from any first source, propagation covers the n-cube within at most n more rounds.",
+        "preparer": "site-publication-50826aedda28bbb09c031d800456066e612ef5d0",
+        "reviewer": "site-review-d2eBJyvqzZGGhiTH068A9TCGxq_o-LAvNOQcLk7OhjM",
+        "source_sha256": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52",
+        "target_digest": "cf5a0fefcf2f8df3ddef686f94bf45a4d9946878f4acaf2029782defefeb7845"
+      },
       "source": {
         "authors": [
           "Anthony Bonato",
@@ -37,7 +61,7 @@
         "revision": "50826aedda28bbb09c031d800456066e612ef5d0",
         "sha256": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf5a0fefcf2f8df3ddef686f94bf45a4d9946878f4acaf2029782defefeb7845"
     }
   }

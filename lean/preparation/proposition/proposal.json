@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q_n$ be the graph on the subsets of $\\{1,\\ldots,n\\}$, with two vertices adjacent when their symmetric difference has size one.",
+      "id": "cube-vertices-and-adjacency",
+      "lean_fragment": "abbrev LiminalCubeVertex (n : ℕ) := Finset (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially every vertex is unrevealed and unburned.",
+      "id": "initial-state",
+      "lean_fragment": "def liminalCubeInitial (n : ℕ) : LiminalCubeState n := ⟨∅, ∅⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the start of each round, fire spreads one edge from each previously burned vertex, and all burned vertices stay burned. If this burns the whole graph, play finishes in that round.",
+      "id": "spread-and-terminal-round",
+      "lean_fragment": "liminalCubeSpread s.burned = univ ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise the Saboteur reveals exactly $k$ vertices that are still unburned and have never been revealed, or all such vertices if fewer than $k$ remain.",
+      "id": "legal-reveal",
+      "lean_fragment": "menu ⊆ liminalCubeFresh s ∧ menu.card = min k (liminalCubeFresh s).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Arsonist then ignites one unburned vertex among all vertices revealed so far, including those revealed in earlier rounds.",
+      "id": "persistent-eligibility",
+      "lean_fragment": "(s.revealed ∪ menu) \\ liminalCubeSpread s.burned",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $b_k(Q_n)$ for the least number of rounds within which the Arsonist can guarantee that every vertex burns, against every legal play by the Saboteur, under the persistent eligibility rules below.",
+      "id": "least-winning-horizon",
+      "lean_fragment": "sInf {t | liminalCubeWins k t (liminalCubeInitial n)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine $b_k(Q_n)$ for each $n\\in\\{4,5,6\\}$ and $k\\in\\{3,4\\}$.",
+      "id": "dimension-and-capacity",
+      "lean_fragment": "∀ n k : ℕ, 4 ≤ n → n ≤ 6 → (k = 3 ∨ k = 4) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nb_k(Q_4)=4,\\qquad b_k(Q_5)=5,\\qquad b_k(Q_6)=5\n\\quad\\text{for every }k\\in\\{3,4\\}.\n$$",
+      "id": "exact-values-and-proof-direction",
+      "lean_fragment": "liminalCubeBurningTime k n = min n 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50826aedda28bbb09c031d800456066e612ef5d0",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the persistent-eligibility game and state the exact least horizon for each of six dimension and capacity pairs. The registered team proof can be connected to this independent Lean target by identifying the winning horizons.",
+      "credit": "Bonato, Marbach, Marcoux and Mishura pose the general hypercube question in arXiv:2505.10727v1, section 6, p. 26. The TrureTuring archive specifies the six persistent-eligibility cases and credits its burning_numbers declaration with their exact values.",
+      "motivation": "The exact values show how capacities three and four affect the least winning time on small hypercubes. The five-round value in dimension six separates the dimension from the least winning horizon.",
+      "statement": "Let $Q_n$ be the graph on the subsets of $\\{1,\\ldots,n\\}$, with two vertices adjacent when their symmetric difference has size one. Write $b_k(Q_n)$ for the least number of rounds within which the Arsonist can guarantee that every vertex burns, against every legal play by the Saboteur, under the persistent eligibility rules below.\n\nDetermine $b_k(Q_n)$ for each $n\\in\\{4,5,6\\}$ and $k\\in\\{3,4\\}$. Prove that\n$$\nb_k(Q_4)=4,\\qquad b_k(Q_5)=5,\\qquad b_k(Q_6)=5\n\\quad\\text{for every }k\\in\\{3,4\\}.\n$$",
+      "title": "Three- and four-liminal burning of the 4-, 5-, and 6-cubes"
+    },
+    "zh": {
+      "contribution": "把持续点火资格、每轮行动顺序及最少获胜轮数写成 Lean 命题，完整覆盖三种维度和两种容量。候选解答通过比较获胜时限集合引用团队登记的定理。",
+      "credit": "Bonato、Marbach、Marcoux 和 Mishura 在 arXiv:2505.10727v1 第 26 页提出超立方体的一般问题。TrureTuring 档案选定六个采用持续资格的有限情形，并将精确值登记于 burning_numbers 声明。",
+      "motivation": "对容量三与四逐例确定小维超立方体的最少获胜轮数。六维的精确值是五轮，四维和五维的精确值等于维度。",
+      "statement": "令 $Q_n$ 表示顶点集为 $\\{1,\\ldots,n\\}$ 的所有子集的图。两个顶点的对称差恰含一个元素时相邻。采用下述持续点火资格规则，记 $b_k(Q_n)$ 为点火者面对阻挠者的一切合法行动时，能够保证烧遍所有顶点的最少轮数。\n\n求每个 $n\\in\\{4,5,6\\}$ 与 $k\\in\\{3,4\\}$ 对应的 $b_k(Q_n)$。证明\n$$\nb_k(Q_4)=4,\\qquad b_k(Q_5)=5,\\qquad b_k(Q_6)=5\n\\quad\\text{对每个 }k\\in\\{3,4\\}\\text{ 成立}.\n$$",
+      "title": "四维、五维和六维超立方体的 3 阈限与 4 阈限燃烧"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091331-0673-three-four-liminal-burning-small-hypercubes",
+  "review_scope": {
+    "boundary_cases": "The model handles zero remaining rounds, completion by propagation, fewer than k fresh vertices including none, and an old reveal that burns before ignition. Both dimension endpoints and both capacities are included.",
+    "correspondence": {
+      "conclusion": "For both capacities the exact horizons are four, five and five in dimensions four, five and six respectively. These are the values of min n 5 under the frozen inequalities.",
+      "correspondence": "The finite sets model coordinates, burned vertices and revealed vertices. The round recursion models universal legal menus followed by an existential eligible response. The natural-number infimum measures the minimum winning horizon.",
+      "definitions": "Page 4 defines the graph on the subsets of an n-element set with singleton symmetric-difference adjacency. Page 2 gives the two players, initial state and optimal timing. Theorem 10 on p. 8 uses a first-round reveal in the second round, consistent with the archive's explicit lasting availability rule.",
+      "hypotheses": "The frozen statement takes natural dimension n from four through six and natural capacity k equal to three or four. The game starts with empty burned and revealed sets, spreads before a reveal, and permits ignition from all still unburned reveals.",
+      "reviewer": "site-review-d2eBJyvqzZGGhiTH068A9TCGxq_o-LAvNOQcLk7OhjM",
+      "scope": "This is the TrureTuring small-cube specialization of the authors' general hypercube question. The paper's results for capacities three and four at n at least 11 and the fixed-capacity asymptotic conjecture have separate ranges.",
+      "source_statement": "The arXiv v1 section 6 opening paragraph on p. 26 asks for hypercube burning numbers and tighter bounds. The archived problem specifies the finite persistent-eligibility specialization that the frozen manuscript states."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its own game and winning predicate. The separate proof candidate relates those predicates to the pinned TrureTuring model and cites burning_numbers for the exact values.",
+    "domains": "The dimension, capacity and horizon are natural numbers. Vertices are finite subsets of Fin n, and game states are pairs of finite sets of vertices. The feasible domain is the Cartesian product of dimensions 4, 5 and 6 with capacities 3 and 4.",
+    "nonvacuity": "A legal menu exists at each finite state by choosing a subset of the required size. With positive k, an incomplete spread leaves an eligible vertex, from a nonempty fresh menu or a prior reveal. Starting from any first source, propagation covers the n-cube within at most n more rounds.",
+    "preparer": "site-publication-50826aedda28bbb09c031d800456066e612ef5d0",
+    "reviewer": "site-review-d2eBJyvqzZGGhiTH068A9TCGxq_o-LAvNOQcLk7OhjM",
+    "source_sha256": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52",
+    "target_digest": "cf5a0fefcf2f8df3ddef686f94bf45a4d9946878f4acaf2029782defefeb7845"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Bonato",
+      "Trent G. Marbach",
+      "John Marcoux",
+      "Teddy Mishura"
+    ],
+    "locator": "§6, Future directions, p. 26, first paragraph, on determining the liminal burning numbers of hypercubes and tightening their bounds. This question specializes to capacities 3 and 4 in dimensions 4 through 6 with persistent eligibility.",
+    "path": "README.md",
+    "prior_credit": "Bonato, Marbach, Marcoux, and Mishura pose the general hypercube problem in §6. Theorem 6 and Corollary 7 in §2 give the exact values for these capacities at dimensions at least 11. TrureTuring formulates the six small-cube cases with persistent eligibility and proves all of them in D5.S3.Combinatorics.Graph.Hypercube.LiminalBurning.burning_numbers at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "50826aedda28bbb09c031d800456066e612ef5d0",
+    "sha256": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52"
+  },
+  "source_digest": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52",
+  "sources": {
+    "README.md": {
+      "sha256": "edad7408e162a6f365534f75703edc62775684b4d99ad98e3ffd1207ee40df52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped symmDiff\n\nabbrev LiminalCubeVertex (n : ℕ) := Finset (Fin n)\n\nstructure LiminalCubeState (n : ℕ) where\n  burned : Finset (LiminalCubeVertex n)\n  revealed : Finset (LiminalCubeVertex n)\n\ndef liminalCubeInitial (n : ℕ) : LiminalCubeState n := ⟨∅, ∅⟩\n\n/-- Spread fire once by flipping each coordinate of each previously burned vertex. -/\ndef liminalCubeSpread {n : ℕ} (burned : Finset (LiminalCubeVertex n)) :\n    Finset (LiminalCubeVertex n) :=\n  burned ∪ burned.biUnion (fun a => (univ : Finset (Fin n)).image fun i => a ∆ {i})\n\ndef liminalCubeFresh {n : ℕ} (s : LiminalCubeState n) : Finset (LiminalCubeVertex n) :=\n  univ \\ (liminalCubeSpread s.burned ∪ s.revealed)\n\ndef liminalCubeLegalMenu {n : ℕ} (k : ℕ) (s : LiminalCubeState n)\n    (menu : Finset (LiminalCubeVertex n)) : Prop :=\n  menu ⊆ liminalCubeFresh s ∧ menu.card = min k (liminalCubeFresh s).card\n\ndef liminalCubeEligible {n : ℕ} (s : LiminalCubeState n) (menu : Finset (LiminalCubeVertex n)) :\n    Finset (LiminalCubeVertex n) :=\n  (s.revealed ∪ menu) \\ liminalCubeSpread s.burned\n\ndef liminalCubeIgnite {n : ℕ} (s : LiminalCubeState n) (menu : Finset (LiminalCubeVertex n))\n    (a : LiminalCubeVertex n) : LiminalCubeState n :=\n  ⟨insert a (liminalCubeSpread s.burned), s.revealed ∪ menu⟩\n\n/-- The Arsonist can finish within the allowed rounds against every legal menu. -/\ndef liminalCubeWins {n : ℕ} (k : ℕ) : ℕ → LiminalCubeState n → Prop\n  | 0, s => s.burned = univ\n  | t + 1, s =>\n      liminalCubeSpread s.burned = univ ∨\n        ∀ menu, liminalCubeLegalMenu k s menu →\n          ∃ a ∈ liminalCubeEligible s menu, liminalCubeWins k t (liminalCubeIgnite s menu a)\n\nnoncomputable def liminalCubeBurningTime (k n : ℕ) : ℕ :=\n  sInf {t | liminalCubeWins k t (liminalCubeInitial n)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 4 ≤ n → n ≤ 6 → (k = 3 ∨ k = 4) →\n    liminalCubeBurningTime k n = min n 5\n",
+    "state": "preparing",
+    "target_digest": "cf5a0fefcf2f8df3ddef686f94bf45a4d9946878f4acaf2029782defefeb7845"
+  },
+  "target_id": "proposition"
+}
